@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Threads Needlepoint — Homepage Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #111111;
+    --off-black: #1c1c1c;
+    --white: #ffffff;
+    --cream: #f7f3ec;
+    --cream-warm: #ede6d5;
+    --gold: #c4922a;
+    --gold-light: #d4ab5a;
+    --gold-pale: #f5e9cb;
+    --muted: #6b6355;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ─── ANNOUNCE BAR ─── */
+  .announce {
+    background: var(--black);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 11px 20px;
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+
+  .announce span { color: var(--gold-light); font-weight: 600; }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+
+  .nav-shop-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .nav-shop-links a {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .nav-shop-links a:hover { opacity: 1; }
+
+  .nav-logo-wrap {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .nav-logo-wrap img {
+    height: 68px;
+    display: block;
+    filter: none;
+  }
+
+  .nav-right {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .nav-right a {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .nav-right a:hover { opacity: 1; }
+
+  .nav-wholesale-btn {
+    background: var(--black) !important;
+    color: white !important;
+    opacity: 1 !important;
+    padding: 9px 22px;
+    border-radius: 2px;
+    font-size: 10.5px !important;
+    letter-spacing: 1.5px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    min-height: calc(100vh - 112px);
+  }
+
+  .hero-content {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-content::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,146,42,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-tag-line { width: 36px; height: 1px; background: var(--gold); }
+  .hero-tag span {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1.hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: white;
+    line-height: 1.07;
+    margin-bottom: 18px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  h1.hero-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.48);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 400px;
+    margin-bottom: 30px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  /* Impact card — audit fix #1: mission front & center */
+  .hero-impact-card {
+    background: rgba(196,146,42,0.1);
+    border: 1px solid rgba(196,146,42,0.25);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 20px;
+    margin-bottom: 34px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-impact-card strong {
+    display: block;
+    font-size: 13px;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .hero-impact-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: white;
+    padding: 14px 34px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 14px 34px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.04); }
+
+  /* Trust signals — audit fix #2: social proof + B-Corp above fold */
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .trust-icon {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .trust-text strong {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .trust-text span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.2;
+  }
+
+  .trust-sep {
+    width: 1px;
+    height: 30px;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+
+  /* Hero image side */
+  .hero-visual {
+    position: relative;
+    overflow: hidden;
+    background: var(--cream-warm);
+  }
+
+  .hero-visual img.hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(17,17,17,0.08) 0%, transparent 50%);
+  }
+
+  /* Floating review card — audit fix: showing social proof */
+  .floating-review {
+    position: absolute;
+    bottom: 36px;
+    left: 28px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 10px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.18);
+    max-width: 230px;
+    animation: fadeUp 1s 0.7s ease both;
+  }
+
+  .floating-review .fr-stars { color: var(--gold); font-size: 13px; margin-bottom: 8px; }
+  .floating-review .fr-text {
+    font-size: 12.5px;
+    color: #555;
+    font-style: italic;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .floating-review .fr-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .floating-review .fr-label {
+    font-size: 10px;
+    color: #4a5e4a;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* B-Corp badge floating */
+  .floating-bcorp {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .floating-bcorp img {
+    height: 130px;
+    width: auto;
+    display: block;
+  }
+
+  /* ─── STAR STRIP — audit fix: social proof immediately after hero ─── */
+  .star-strip {
+    background: var(--cream-warm);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .ss-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .ss-item .stars { color: var(--gold); font-size: 14px; }
+  .ss-item strong { color: var(--black); font-weight: 600; }
+  .ss-sep { width: 1px; height: 20px; background: var(--border); }
+
+  /* ─── MATERIALS STRIP ─── */
+  .materials-strip {
+    background: var(--black);
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+  }
+
+  .ms-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .ms-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .ms-item strong { color: rgba(255,255,255,0.75); font-weight: 600; }
+
+  /* ─── SECTION UTILITY ─── */
+  .section-wrap { padding: 96px 48px; }
+  .section-wrap.dark { background: var(--off-black); }
+  .section-wrap.cream { background: var(--cream); }
+  .section-wrap.warm { background: var(--cream-warm); }
+
+  .sh { text-align: center; margin-bottom: 52px; }
+
+  .sh-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .sh-tag::before, .sh-tag::after {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .sh h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1.12;
+  }
+
+  .sh.light h2 { color: white; }
+
+  .sh h2 em { font-style: italic; color: var(--gold); }
+
+  .sh p {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 500px;
+    margin: 12px auto 0;
+  }
+
+  .sh.light p { color: rgba(255,255,255,0.45); }
+
+  /* ─── COLLECTIONS — audit fix: clearer buyer paths ─── */
+  .collections-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .col-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    display: block;
+    text-decoration: none;
+    background: #ccc;
+  }
+
+  .col-card.tall { grid-row: 1 / 3; }
+
+  .col-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+    min-height: 220px;
+  }
+
+  .col-card.tall img { min-height: 460px; }
+
+  .col-card:hover img { transform: scale(1.05); }
+
+  .col-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+  }
+
+  .col-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+  }
+
+  .col-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .col-card.tall .col-info h3 { font-size: 30px; }
+
+  .col-info span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .col-arrow {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 15px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .col-card:hover .col-arrow { opacity: 1; }
+
+  /* Wholesale CTA box — audit fix: separate retail from wholesale */
+  .wholesale-cta {
+    grid-column: 2 / 4;
+    background: var(--black);
+    border-radius: 3px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    text-decoration: none;
+  }
+
+  .wholesale-cta-left h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 6px;
+  }
+
+  .wholesale-cta-left p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  .wholesale-cta .btn-gold { flex-shrink: 0; }
+
+  /* ─── MISSION ─── */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .mission-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px;
+    font-weight: 300;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 22px;
+  }
+
+  .mission-left h2 em { font-style: italic; color: var(--gold-light); }
+
+  .mission-left p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.48);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .mission-stats {
+    display: flex;
+    gap: 36px;
+    margin-bottom: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .mstat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+
+  .mstat span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .bcorp-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .bcorp-badge-row img {
+    height: 88px;
+    opacity: 0.7;
+  }
+
+  .bcorp-badge-row span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  .mission-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .mimg {
+    border-radius: 3px;
+    overflow: hidden;
+    background: #333;
+  }
+
+  .mimg.tall { grid-row: 1 / 3; }
+
+  .mimg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mimg { min-height: 170px; }
+  .mimg.tall { min-height: 360px; }
+
+  /* ─── BEST SELLERS ─── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .prod-card { text-decoration: none; color: inherit; display: block; }
+
+  .prod-img {
+    aspect-ratio: 4/5;
+    background: var(--cream-warm);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 14px;
+  }
+
+  .prod-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .prod-card:hover .prod-img img { transform: scale(1.07); }
+
+  .prod-badge {
+    position: absolute;
+    top: 11px; left: 11px;
+    background: var(--black);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* Hover impact overlay — audit fix: mission on products */
+  .prod-impact-hover {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, transparent 100%);
+    padding: 18px 14px 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .prod-card:hover .prod-impact-hover { opacity: 1; }
+
+  .prod-impact-hover span {
+    font-size: 11.5px;
+    color: var(--gold-light);
+    line-height: 1.4;
+  }
+
+  /* Bundle nudge — audit fix: AOV upsell */
+  .bundle-nudge {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--gold);
+    padding: 8px 14px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.5px;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+  }
+
+  .prod-card:hover .bundle-nudge { transform: translateY(0); }
+
+  .prod-stars { font-size: 11.5px; color: var(--gold); margin-bottom: 5px; }
+  .prod-stars span { color: var(--muted); font-size: 11px; }
+
+  .prod-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .prod-price { font-size: 14px; color: var(--muted); }
+
+  .view-all-wrap { text-align: center; margin-top: 44px; }
+
+  .btn-outline-dark {
+    display: inline-block;
+    border: 1.5px solid var(--black);
+    color: var(--black);
+    padding: 13px 36px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-outline-dark:hover { background: var(--black); color: white; }
+
+  /* ─── CRAFTSMANSHIP ─── */
+  .craft-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .craft-item {}
+
+  .craft-icon-wrap {
+    width: 60px; height: 60px;
+    background: var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+  }
+
+  .craft-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .craft-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ─── REVIEWS — audit fix: social proof section ─── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .rev-card {
+    background: white;
+    border-radius: 4px;
+    padding: 30px;
+    box-shadow: 0 2px 18px rgba(0,0,0,0.06);
+    position: relative;
+  }
+
+  .rev-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 90px;
+    color: var(--gold-pale);
+    position: absolute;
+    top: 6px; left: 20px;
+    line-height: 1;
+  }
+
+  .rev-stars { color: var(--gold); font-size: 13px; margin-bottom: 12px; }
+  .rev-text {
+    font-size: 14px;
+    color: #555;
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+
+  .rev-author {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .rev-verified { color: #4a5e4a; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+  /* ─── CUSTOM ORDER SECTION ─── */
+  .custom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .custom-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .custom-left h2 em { font-style: italic; color: var(--gold-light); }
+  .custom-left p { font-size: 15px; color: rgba(255,255,255,0.45); line-height: 1.8; margin-bottom: 30px; font-weight: 300; }
+
+  .custom-steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+
+  .custom-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  .step-n {
+    width: 24px; height: 24px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .custom-form-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 44px 38px;
+  }
+
+  .custom-form-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: white;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  .custom-form-box .form-sub { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 26px; }
+
+  .form-row { margin-bottom: 12px; }
+
+  .form-row input, .form-row select, .form-row textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 3px;
+    padding: 13px 16px;
+    color: white;
+    font-size: 14px;
+    font-family: 'Jost', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-row input::placeholder { color: rgba(255,255,255,0.28); }
+  .form-row input:focus, .form-row select:focus { border-color: var(--gold); }
+  .form-row select { color: rgba(255,255,255,0.5); }
+  .form-row select option { background: #1c1c1c; color: white; }
+  .form-row textarea { height: 88px; resize: none; color: white; }
+  .form-row textarea::placeholder { color: rgba(255,255,255,0.28); }
+
+  .btn-gold-full {
+    width: 100%;
+    background: var(--gold);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    transition: background 0.2s;
+    margin-top: 4px;
+  }
+
+  .btn-gold-full:hover { background: var(--gold-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 72px 48px 36px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 56px;
+  }
+
+  .footer-brand img {
+    height: 50px;
+    opacity: 0.85;
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.7;
+    max-width: 260px;
+    margin-bottom: 24px;
+  }
+
+  .footer-bcorp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 14px;
+    border-radius: 4px;
+  }
+
+  .footer-bcorp-badge img {
+    height: 48px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .footer-bcorp-badge span { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; }
+
+  .footer-col h4 {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: rgba(255,255,255,0.38);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: rgba(255,255,255,0.75); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-bottom span { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+  .footer-socials { display: flex; gap: 18px; }
+  .footer-socials a { font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none; letter-spacing: 0.5px; transition: color 0.2s; }
+  .footer-socials a:hover { color: var(--gold); }
+
+  /* ─── ANIMATION ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">
+  Free Shipping on Orders $100+ &nbsp;·&nbsp; <span>Every Purchase Feeds a Haitian Family</span> &nbsp;·&nbsp; Use Code: SHIP100
+</div>
+
+<!-- NAV — audit fix: split retail vs wholesale clearly -->
+<nav>
+  <div class="nav-shop-links">
+    <a href="#">Belts</a>
+    <a href="#">Dog Collars</a>
+    <a href="#">Keychains</a>
+    <a href="#">Custom</a>
+    <a href="#">Youth</a>
+  </div>
+
+  <div class="nav-logo-wrap">
+    <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/wordmark-black_430x_1_200x200.webp?v=1770268870"
+         alt="Good Threads Needlepoint"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <span style="display:none; font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; letter-spacing:2px; text-transform:uppercase;">Good Threads</span>
+  </div>
+
+  <div class="nav-right">
+    <a href="#">Our Story</a>
+    <a href="#">Blog</a>
+    <a href="#" class="nav-wholesale-btn">Wholesale & Trade</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Left: copy — audit fix: mission + B-Corp above fold -->
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-tag-line"></div>
+      <span>Handcrafted in Haiti</span>
+    </div>
+
+    <h1 class="hero-headline">
+      Wear it<br>with <em>purpose.</em>
+    </h1>
+
+    <p class="hero-desc">
+      Premium needlepoint belts, keychains & dog collars — hand-stitched by Haitian artisans. Every purchase directly supports the Joan Rose Foundation.
+    </p>
+
+    <!-- Audit fix #1: mission front and center, not buried -->
+    <div class="hero-impact-card">
+      <strong>🌍 Your impact with every order</strong>
+      <p>Every belt = 2 weeks of food, education & healthcare for a Haitian child through our sister nonprofit.</p>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#" class="btn-gold">Shop Belts</a>
+      <a href="#" class="btn-ghost">Our Story</a>
+    </div>
+
+    <!-- Audit fix #2: B-Corp + stars in hero, not footer -->
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-icon">🏅</div>
+        <div class="trust-text">
+          <strong>B-Corp Certified</strong>
+          <span>Since 2020</span>
+        </div>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <div class="trust-icon">⭐</div>
+        <div class="trust-text">
+          <strong>4.9 / 5 Stars</strong>
+          <span>200+ Reviews</span>
+        </div>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <div class="trust-icon">🤝</div>
+        <div class="trust-text">
+          <strong>Fair Wages</strong>
+          <span>Ethically made</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: real product image -->
+  <div class="hero-visual">
+    <img class="hero-bg"
+      src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/original-29_1.webp?v=1770292785"
+      alt="American Flag Needlepoint Belt — Good Threads"
+      style="object-position: center;">
+    <div class="hero-visual-overlay"></div>
+
+    <!-- Floating customer review card — audit fix: social proof visible -->
+    <div class="floating-review">
+      <div class="fr-stars">★★★★★</div>
+      <p class="fr-text">"The quality is unlike anything I've found. And knowing it supports Haitian families makes it that much better."</p>
+      <div class="fr-name">Sarah M. <span class="fr-label">· Verified Buyer</span></div>
+    </div>
+
+    <!-- B-Corp badge floating top right -->
+    <div class="floating-bcorp">
+      <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/2018-B-Corp-wTag-Black-M_360x_360x_1ab8ffb3-8aea-49a0-bdd9-d38a96e566ae_250x180.webp?v=1770121744"
+           alt="B-Corp Certified"
+           onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- STAR STRIP — audit fix: immediate social proof after hero -->
+<div class="star-strip">
+  <div class="ss-item">
+    <span class="stars">★★★★★</span>
+    <strong>4.9 out of 5</strong> &nbsp;·&nbsp; 200+ Verified Reviews
+  </div>
+  <div class="ss-sep"></div>
+  <div class="ss-item">🏅 &nbsp; <strong>Certified B-Corporation</strong></div>
+  <div class="ss-sep"></div>
+  <div class="ss-item">🚚 &nbsp; <strong>Free Shipping</strong> on orders $100+</div>
+  <div class="ss-sep"></div>
+  <div class="ss-item">🌍 &nbsp; <strong>Made in Haiti</strong> by artisan families</div>
+</div>
+
+<!-- MATERIALS STRIP -->
+<div class="materials-strip">
+  <div class="ms-item"><span class="ms-dot"></span><strong>DMC Thread</strong> — Premium Quality</div>
+  <div class="ms-item"><span class="ms-dot"></span><strong>Zweigart Canvas</strong> — Hand-Stitched</div>
+  <div class="ms-item"><span class="ms-dot"></span><strong>Italian Leather</strong> — Backing & Tab</div>
+  <div class="ms-item"><span class="ms-dot"></span><strong>Solid Brass</strong> — Hardware</div>
+</div>
+
+<!-- COLLECTIONS — audit fix: clearer buyer paths, wholesale separated -->
+<section class="section-wrap cream">
+  <div class="sh">
+    <div class="sh-tag">Shop by Category</div>
+    <h2>Find your <em>perfect piece</em></h2>
+    <p>Each design is handcrafted to order by our artisan team in Haiti.</p>
+  </div>
+
+  <div class="collections-grid">
+    <!-- Main belt card -->
+    <a href="#" class="col-card tall">
+      <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/collections/IMG_0996_200x200.jpg?v=1579270854"
+           alt="Needlepoint Belts — Good Threads"
+           style="min-height:460px;">
+      <div class="col-overlay"></div>
+      <div class="col-info">
+        <h3>Needlepoint Belts</h3>
+        <span>From $125 · 50+ Designs</span>
+      </div>
+      <div class="col-arrow">→</div>
+    </a>
+
+    <!-- Dog Collars -->
+    <a href="#" class="col-card">
+      <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/collections/IMG_0636_200x200.jpg?v=1579272514"
+           alt="Needlepoint Dog Collars">
+      <div class="col-overlay"></div>
+      <div class="col-info">
+        <h3>Dog Collars</h3>
+        <span>From $65 · Custom Sizes</span>
+      </div>
+      <div class="col-arrow">→</div>
+    </a>
+
+    <!-- Keychains -->
+    <a href="#" class="col-card">
+      <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/american-flag-needlepoint-keychain-traditional.webp?v=1770292956"
+           alt="Needlepoint Keychains">
+      <div class="col-overlay"></div>
+      <div class="col-info">
+        <h3>Keychains</h3>
+        <span>From $25 · Perfect Gift</span>
+      </div>
+      <div class="col-arrow">→</div>
+    </a>
+
+    <!-- Custom -->
+    <a href="#" class="col-card">
+      <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/custom_keychains_1A_720x_2fbdbb3a-fe3f-4876-9eae-3e98c03004b2_1_200x200.webp?v=1769510897"
+           alt="Custom Needlepoint Products">
+      <div class="col-overlay"></div>
+      <div class="col-info">
+        <h3>Custom Orders</h3>
+        <span>Your Design · Any Quantity</span>
+      </div>
+      <div class="col-arrow">→</div>
+    </a>
+
+    <!-- Wholesale — audit fix: clear separate path for B2B buyers -->
+    <a href="#" class="wholesale-cta">
+      <div class="wholesale-cta-left">
+        <h3>Wholesale & Private Label</h3>
+        <p>Corporate gifts, resellers & private label — minimum orders available. Manufacturing in Haiti.</p>
+      </div>
+      <span class="btn-gold">Get Wholesale Pricing →</span>
+    </a>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section-wrap dark">
+  <div class="mission-grid">
+    <div class="mission-left">
+      <div class="sh-tag" style="display:inline-flex; margin-bottom:18px; text-align:left;">Our Mission</div>
+      <h2>Made in Haiti.<br><em>Changing lives</em><br>one stitch at a time.</h2>
+      <p>
+        Good Threads was founded on a simple belief: beautiful things should do good. Our founder lives in Haiti and runs the Joan Rose Foundation — a nonprofit providing food, education, and healthcare to Haitian families. Every product you buy funds that work directly.
+      </p>
+
+      <div class="mission-stats">
+        <div class="mstat">
+          <span class="num">200+</span>
+          <span>Artisan families</span>
+        </div>
+        <div class="mstat">
+          <span class="num">5+</span>
+          <span>Years in Haiti</span>
+        </div>
+        <div class="mstat">
+          <span class="num">B-Corp</span>
+          <span>Certified since 2020</span>
+        </div>
+      </div>
+
+      <div class="bcorp-badge-row">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/2018-B-Corp-wTag-Black-M_360x_360x_1ab8ffb3-8aea-49a0-bdd9-d38a96e566ae_250x180.webp?v=1770121744"
+             alt="B-Corp Certified">
+        <span>Certified B-Corporation — business as a force for good.</span>
+      </div>
+
+      <a href="#" class="btn-gold">Read Our Story</a>
+    </div>
+
+    <div class="mission-images">
+      <div class="mimg tall">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/1AC526B4-8CBE-4CA5-8639-794240A86D3D_720x_a0bfe57b-7a6d-45c2-b2d1-658d9ea398c8_1_200x200.webp?v=1769510896"
+             alt="Good Threads artisan at work">
+      </div>
+      <div class="mimg">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/sailboats-needlepoint-belt-tan_2eca3f22-961c-4b15-a7cb-558e2136e63b.webp?v=1770292975"
+             alt="Sailboat needlepoint belt">
+      </div>
+      <div class="mimg">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/Wine.Keyfob.webp?v=1770292955"
+             alt="Wine Lovers Keychain">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS — audit fix: impact hover + bundle nudge -->
+<section class="section-wrap cream">
+  <div class="sh">
+    <div class="sh-tag">Best Sellers</div>
+    <h2>Customer <em>favourites</em></h2>
+    <p>Our most-loved designs, ready to ship. Hover to see the story behind each piece.</p>
+  </div>
+
+  <div class="products-grid">
+    <a href="#" class="prod-card">
+      <div class="prod-img">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/original-29_1.webp?v=1770292785"
+             alt="American Flag Needlepoint Belt">
+        <span class="prod-badge">Best Seller</span>
+        <div class="prod-impact-hover">
+          <span>🌍 Supports Haitian artisan families via Joan Rose Foundation</span>
+        </div>
+        <div class="bundle-nudge">+ Add Matching Keychain — Save 10%</div>
+      </div>
+      <div class="prod-stars">★★★★★ <span>(42 reviews)</span></div>
+      <div class="prod-name">American Flag Needlepoint Belt</div>
+      <div class="prod-price">$125.00</div>
+    </a>
+
+    <a href="#" class="prod-card">
+      <div class="prod-img">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/sailboats-needlepoint-belt-tan_2eca3f22-961c-4b15-a7cb-558e2136e63b.webp?v=1770292975"
+             alt="Sailboat Needlepoint Belt">
+        <div class="prod-impact-hover">
+          <span>🌍 Supports Haitian artisan families via Joan Rose Foundation</span>
+        </div>
+        <div class="bundle-nudge">+ Add Matching Keychain — Save 10%</div>
+      </div>
+      <div class="prod-stars">★★★★★ <span>(28 reviews)</span></div>
+      <div class="prod-name">Sailboat Needlepoint Belt (Tan)</div>
+      <div class="prod-price">$125.00</div>
+    </a>
+
+    <a href="#" class="prod-card">
+      <div class="prod-img">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/beer-bottles-needlepoint-belt.webp?v=1770293015"
+             alt="Beer Bottles Needlepoint Belt">
+        <div class="prod-impact-hover">
+          <span>🌍 Supports Haitian artisan families via Joan Rose Foundation</span>
+        </div>
+        <div class="bundle-nudge">+ Add Matching Keychain — Save 10%</div>
+      </div>
+      <div class="prod-stars">★★★★★ <span>(35 reviews)</span></div>
+      <div class="prod-name">Bottles of Beer Needlepoint Belt</div>
+      <div class="prod-price">$125.00</div>
+    </a>
+
+    <a href="#" class="prod-card">
+      <div class="prod-img">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/image_800x800_6c25d45d-102c-4d79-98de-442f8b747f7e.webp?v=1770292548"
+             alt="Frenchie Needlepoint Keychain">
+        <span class="prod-badge">New</span>
+        <div class="prod-impact-hover">
+          <span>🌍 Supports Haitian artisan families via Joan Rose Foundation</span>
+        </div>
+      </div>
+      <div class="prod-stars">★★★★★ <span>(19 reviews)</span></div>
+      <div class="prod-name">Frenchie Needlepoint Keychain</div>
+      <div class="prod-price">$25.00</div>
+    </a>
+  </div>
+
+  <div class="view-all-wrap">
+    <a href="#" class="btn-outline-dark">View All Products</a>
+  </div>
+</section>
+
+<!-- CRAFTSMANSHIP -->
+<section class="section-wrap warm">
+  <div class="sh">
+    <div class="sh-tag">Craftsmanship</div>
+    <h2>Only the <em>finest</em> materials</h2>
+  </div>
+  <div class="craft-grid">
+    <div class="craft-item">
+      <div class="craft-icon-wrap">🧵</div>
+      <div class="craft-name">DMC Thread</div>
+      <p class="craft-desc">The world's most trusted embroidery thread — colourfast, vivid, and durable in every design.</p>
+    </div>
+    <div class="craft-item">
+      <div class="craft-icon-wrap">🧱</div>
+      <div class="craft-name">Zweigart Canvas</div>
+      <p class="craft-desc">German-made canvas used by the finest needlepoint studios worldwide. Holds every stitch perfectly.</p>
+    </div>
+    <div class="craft-item">
+      <div class="craft-icon-wrap">🇮🇹</div>
+      <div class="craft-name">Italian Leather</div>
+      <p class="craft-desc">Full-grain Italian leather backing on every belt. Softens and improves with age.</p>
+    </div>
+    <div class="craft-item">
+      <div class="craft-icon-wrap">⚙️</div>
+      <div class="craft-name">Brass Hardware</div>
+      <p class="craft-desc">Solid brass buckles and hardware — tarnish-resistant and built to last decades.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS — audit fix: social proof section -->
+<section class="section-wrap cream">
+  <div class="sh">
+    <div class="sh-tag">Customer Reviews</div>
+    <h2>What our customers <em>say</em></h2>
+    <p>⭐⭐⭐⭐⭐ &nbsp; 4.9 out of 5 — 200+ verified reviews</p>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"The quality is unlike anything I've found in needlepoint. The stitching is absolutely flawless and it arrived beautifully packaged. I've already ordered three more as gifts."</p>
+      <div class="rev-author">Sarah M. <span class="rev-verified">· Verified Buyer</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"I love that I can buy something beautiful AND know it's making a real difference. The belt is stunning and the craftsmanship is extraordinary. Worth every penny."</p>
+      <div class="rev-author">James T. <span class="rev-verified">· Verified Buyer</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Ordered a custom dog collar and belt to match. Communication was excellent and the finished products exceeded every expectation. Will absolutely be back."</p>
+      <div class="rev-author">Lauren K. <span class="rev-verified">· Verified Buyer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM ORDER -->
+<section class="section-wrap dark">
+  <div class="custom-grid">
+    <div class="custom-left">
+      <div class="sh-tag" style="display:inline-flex; margin-bottom:18px;">Custom Orders</div>
+      <h2>Design something<br><em>entirely yours.</em></h2>
+      <p>Have a specific design, logo, or pattern in mind? Our artisans work directly with you to bring any idea to life — on a belt, dog collar, or keychain.</p>
+      <ul class="custom-steps">
+        <li><span class="step-n">1</span> Share your idea or logo</li>
+        <li><span class="step-n">2</span> Receive a design proof in 48 hours</li>
+        <li><span class="step-n">3</span> Our Haitian artisans hand-stitch your piece</li>
+        <li><span class="step-n">4</span> Delivered in 3–4 weeks</li>
+      </ul>
+    </div>
+    <div class="custom-form-box">
+      <h3>Start Your Custom Order</h3>
+      <div class="form-sub">Tell us what you have in mind — no commitment required.</div>
+      <div class="form-row"><input type="text" placeholder="Your name"></div>
+      <div class="form-row"><input type="email" placeholder="Email address"></div>
+      <div class="form-row">
+        <select>
+          <option value="" disabled selected>What would you like to customise?</option>
+          <option>Needlepoint Belt</option>
+          <option>Dog Collar</option>
+          <option>Keychain</option>
+          <option>Wholesale / Private Label</option>
+        </select>
+      </div>
+      <div class="form-row"><textarea placeholder="Describe your design idea..."></textarea></div>
+      <button class="btn-gold-full">Get a Free Design Consultation</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/wordmark-black_430x_1_200x200.webp?v=1770268870"
+           alt="Good Threads Needlepoint"
+           onerror="this.style.fontFamily='Cormorant Garamond,serif'; this.style.fontSize='18px'; this.style.content='Good Threads'">
+      <p class="footer-tagline">Handcrafted needlepoint accessories made in Haiti. Every purchase supports Haitian artisan families through the Joan Rose Foundation.</p>
+      <div class="footer-bcorp-badge">
+        <img src="https://www.goodthreadsneedlepoint.com/cdn/shop/files/2018-B-Corp-wTag-Black-M_360x_360x_1ab8ffb3-8aea-49a0-bdd9-d38a96e566ae_250x180.webp?v=1770121744"
+             alt="B-Corp">
+        <span>Certified B-Corporation</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Needlepoint Belts</a>
+      <a href="#">Dog Collars</a>
+      <a href="#">Keychains</a>
+      <a href="#">Youth Belts</a>
+      <a href="#">Custom Orders</a>
+      <a href="#">Best Sellers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">Our Story</a>
+      <a href="#">Joan Rose Foundation</a>
+      <a href="#">B-Corp Certification</a>
+      <a href="#">Wholesale & Trade</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Returns</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Leave a Review</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Good Threads Needlepoint · Powered by Shopify · #LookGoodDoBetter</span>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
